@@ -1,0 +1,18 @@
+# Settings to manage and configure a Firebase App Hosting backend.
+# https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  # Increase this value if you'd like to automatically spin up
+  # more instances in response to increased traffic.
+  # Note: Values greater than 1 require billing to be enabled on your project.
+  maxInstances: 1
+  # Amount of memory available to the web server.
+  memoryMiB: 512
+
+# buildConfig specifies the resources to use for the build step.
+# Increasing memory can help prevent out-of-memory errors during deployment.
+buildConfig:
+  # Number of CPUs to use for the build.
+  cpu: 4
+  # Amount of memory to use for the build.
+  memoryMiB: 4096

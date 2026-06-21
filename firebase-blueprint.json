@@ -1,0 +1,385 @@
+
+{
+  "entities": {
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a product available for pre-order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the product."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "Reference to the Vendor who created the product. (Relationship: Vendor 1:N Product)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the product."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the product."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the product image.",
+          "format": "uri"
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the product."
+        },
+        "preOrderAvailable": {
+          "type": "boolean",
+          "description": "Indicates if the product is available for pre-order."
+        },
+        "availableUntil": {
+          "type": "string",
+          "description": "The date that this product will be available until.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "vendorId",
+        "name",
+        "description",
+        "imageUrl",
+        "price",
+        "preOrderAvailable"
+      ]
+    },
+    "Vendor": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vendor",
+      "type": "object",
+      "description": "Represents a vendor selling products on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the vendor."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the vendor."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the vendor."
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL of the vendor's logo.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "logoUrl"
+      ]
+    },
+    "PreOrder": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PreOrder",
+      "type": "object",
+      "description": "Represents a pre-order placed by a customer. This mirrors the 'Order' type in the application code.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the pre-order."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The customer's user ID, used for authorization."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Name of the customer."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the customer for notifications.",
+          "format": "email"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full shipping address for the pre-order."
+        },
+        "items": {
+          "type": "array",
+          "description": "Array of items included in the order.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "total": {
+          "type": "number",
+          "description": "Total pre-order cost, excluding shipping."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the pre-order.",
+          "enum": [
+            "Processing",
+            "Awaiting Shipping Payment",
+            "Shipped",
+            "Delivered"
+          ]
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "ISO 8601 date string when the pre-order was placed.",
+          "format": "date-time"
+        },
+        "shippingCost": {
+          "type": "number",
+          "description": "Cost of shipping, set by an administrator."
+        },
+        "shippingPaymentStatus": {
+          "type": "string",
+          "description": "Status of the separate shipping payment.",
+          "enum": [
+            "Pending",
+            "Paid"
+          ]
+        },
+        "shippingPaymentId": {
+          "type": "string",
+          "description": "Transaction ID for the shipping payment from the payment provider."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "email",
+        "address",
+        "items",
+        "total",
+        "status",
+        "orderDate"
+      ]
+    },
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Represents a customer placing pre-orders.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the customer."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the customer."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the customer."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the customer.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the customer."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Represents a financial transaction, such as a payment or refund.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the transaction."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "The ID of the associated order."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "The ID of the customer associated with the transaction."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Denormalized name of the customer for display purposes."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Credit",
+            "Debit"
+          ],
+          "description": "The type of transaction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The transaction amount."
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "GHS",
+            "USD",
+            "GBP"
+          ],
+          "description": "The currency of the transaction."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the transaction."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Completed",
+            "Pending",
+            "Failed"
+          ],
+          "description": "The status of the transaction."
+        },
+        "transactionDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 date string when the transaction occurred."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Method of payment (e.g., Mobile Money, Card)."
+        },
+        "referenceId": {
+          "type": "string",
+          "description": "Reference or transaction ID from the payment provider."
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "customerId",
+        "customerName",
+        "type",
+        "amount",
+        "currency",
+        "description",
+        "status",
+        "transactionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/vendors/{vendorId}",
+        "definition": {
+          "entityName": "Vendor",
+          "schema": {
+            "$ref": "#/backend/entities/Vendor"
+          },
+          "description": "Stores vendor information. Vendor ID is used as the document ID.",
+          "params": [
+            {
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vendors/{vendorId}/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores product information. Each product belongs to a specific vendor. Includes denormalized 'vendorId' for authorization independence.",
+          "params": [
+            {
+              "name": "vendorId",
+              "description": "The unique identifier for the vendor."
+            },
+            {
+              "name": "productId",
+              "description": "The unique identifier for the product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customers/{customerId}",
+        "definition": {
+          "entityName": "Customer",
+          "schema": {
+            "$ref": "#/backend/entities/Customer"
+          },
+          "description": "Stores customer information. Customer ID is used as the document ID.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customers/{customerId}/preOrders/{preOrderId}",
+        "definition": {
+          "entityName": "PreOrder",
+          "schema": {
+            "$ref": "#/backend/entities/PreOrder"
+          },
+          "description": "Stores pre-order information. Each pre-order belongs to a specific customer. Includes denormalized 'customerId' for authorization independence.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer."
+            },
+            {
+              "name": "preOrderId",
+              "description": "The unique identifier for the pre-order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Stores all financial transactions for accounting and auditing. Contains denormalized 'customerId' for security rules.",
+          "params": [
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support an e-commerce application named 'Anticipation' focused on pre-orders. The structure prioritizes authorization independence, clarity, and scalability. Vendors and Customers are separated into their own collections. Products are stored under the vendors who created them. PreOrders are stored under the customer that created them. A root-level 'transactions' collection is added for accounting, allowing admins to get a complete financial overview while still permitting customers to securely query their own transaction history using security rules based on the 'customerId' field.\n\n**Authorization Independence:** Authorization is achieved through path-based ownership or field-based ownership. Each product resides under a specific vendor (`/vendors/{vendorId}/products/{productId}`). Each pre-order resides under a specific customer (`/customers/{customerId}/preOrders/{preOrderId}`). Transactions contain a `customerId` field. This structure avoids the need for `get()` calls in security rules, ensuring atomic operations and easier debugging.\n\n**QAPs Support:**\n*   **Product Listing:** Products are segregated under vendors which enables secure listing of a vendor's products via the path `/vendors/{vendorId}/products`. Security rules can easily filter products based on vendor ownership.\n*   **Pre-Order Placement:** Pre-Orders are segregated under Customers which enables secure listing of a customer's pre-orders via the path `/customers/{customerId}/preOrders`. Security rules can easily filter pre-orders based on customer ownership."
+  }
+}

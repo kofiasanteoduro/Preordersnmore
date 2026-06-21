@@ -1,0 +1,79 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // =================================================================
+    // Helper Functions
+    // =================================================================
+
+    // Returns true if the user is authenticated.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Returns true if the user is the owner of the document.
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Returns true if the authenticated user is a designated administrator.
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == 'unitedforever07@gmail.com';
+    }
+
+    // =================================================================
+    // Collection Rules
+    // =================================================================
+
+    // Products can be read by anyone, but only created, updated, or deleted by administrators.
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Customer documents can only be accessed by the owner of that document.
+    // This prevents users from seeing each other's personal information.
+    match /customers/{customerId} {
+      allow read, update, delete: if isOwner(customerId);
+      // Anyone authenticated (including anonymous users) can create their own customer document.
+      allow create: if isOwner(customerId);
+      // Disallow listing all customers for security.
+      allow list: if false;
+
+      // Pre-orders are nested under a customer and can only be accessed by that customer OR an admin.
+      match /preOrders/{preOrderId} {
+        allow read, list, create, update, delete: if isOwner(customerId) || isAdmin();
+      }
+    }
+    
+    // The 'orders' collection is for admin access.
+    // Client-side creates are allowed but must be for the user's own order.
+    match /orders/{orderId} {
+        allow read, list: if isAdmin();
+        allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+        allow update: if isAdmin();
+        allow delete: if false;
+    }
+
+    // Transactions can be read by admins or the customer who owns them.
+    // Write access is admin-only.
+    match /transactions/{transactionId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == resource.data.customerId);
+      allow write: if isAdmin();
+    }
+
+    // Chat sessions can be created and updated by anyone to allow guest interaction.
+    // However, only administrators can read the history of all chat sessions.
+    match /chatSessions/{sessionId} {
+      allow create, update: if true;
+      allow read, list: if isAdmin();
+    }
+    
+    // Generic user profile rule (if you add profiles later).
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}
