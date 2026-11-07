@@ -41,7 +41,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existingItem) {
         return prevCart.map(item =>
           item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
+            ? { ...item, product, quantity: item.quantity + quantity }
             : item
         );
       }
@@ -71,6 +71,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const getItemPrice = (product: Product, quantity: number): number => {
+    if (product.customPrice !== undefined && product.customPrice !== null) {
+      return product.customPrice;
+    }
     if (quantity >= product.bulkQuantityThreshold) {
       return product.priceBulk;
     }

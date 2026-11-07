@@ -8,6 +8,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { formatGHS } from '@/lib/currency';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { Tag, Coins } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -42,34 +43,48 @@ export function ProductCard({ product }: ProductCardProps) {
             </>
           )}
         </Carousel>
-        <Badge 
-            className={cn(
-                "absolute top-2 left-2",
-                product.availability === 'Available' ? 'bg-green-600 text-white' :
-                product.availability === 'Out of Stock' ? 'bg-destructive text-destructive-foreground' :
-                'bg-blue-600 text-white'
-            )}
-        >
-            {product.availability}
-        </Badge>
+        <div className="absolute top-2 left-2 flex flex-col gap-1 items-start z-10">
+          <Badge 
+              className={cn(
+                  product.availability === 'Available' ? 'bg-green-600 text-white' :
+                  product.availability === 'Out of Stock' ? 'bg-destructive text-destructive-foreground' :
+                  'bg-blue-600 text-white'
+              )}
+          >
+              {product.availability}
+          </Badge>
+          <Badge className="bg-amber-500 text-slate-950 font-bold border-none shadow-sm flex items-center gap-1 text-[10px]">
+            <Coins className="w-3 h-3" />
+            Offer Accepted
+          </Badge>
+        </div>
       </div>
       <CardContent className="p-4 flex-grow">
-        <h3 className="text-lg font-semibold leading-tight mb-2">
+        <h3 className="font-headline text-base md:text-lg font-semibold leading-snug mb-1">
           <Link href={`/products/${product.id}`} className="hover:text-primary transition-colors">
             {product.name}
           </Link>
         </h3>
-        <p className="text-sm text-muted-foreground line-clamp-2">{product.description}</p>
+        <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 leading-relaxed">{product.description}</p>
       </CardContent>
-      <CardFooter className="p-4 flex flex-col items-stretch gap-2">
-        <div className="text-center">
-          <p className="text-xs text-muted-foreground">Price</p>
-          <p className="text-lg font-bold text-foreground">{formatGHS(product.price, product.currency)}</p>
+      <CardFooter className="p-4 pt-0 flex flex-col items-stretch gap-3">
+        <div className="text-center bg-muted/30 py-2 rounded-md">
+          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Price</p>
+          <p className="text-base md:text-lg font-extrabold text-foreground font-headline mt-0.5">{formatGHS(product.price, product.currency)}</p>
         </div>
-        <Button asChild size="sm">
-          <Link href={`/products/${product.id}`}>View Details</Link>
-        </Button>
+        <div className="grid grid-cols-2 gap-2">
+          <Button asChild size="sm" variant="outline" className="w-full text-xs font-semibold">
+            <Link href={`/products/${product.id}#make-an-offer`}>
+              <Tag className="w-3.5 h-3.5 mr-1 text-primary" />
+              Make Offer
+            </Link>
+          </Button>
+          <Button asChild size="sm" className="w-full text-xs font-semibold">
+            <Link href={`/products/${product.id}`}>View Details</Link>
+          </Button>
+        </div>
       </CardFooter>
     </Card>
   );
 }
+

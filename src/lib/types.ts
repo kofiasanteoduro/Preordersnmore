@@ -34,6 +34,8 @@ export type Product = {
   subCategory: string;
   tier: ProductTier;
   availability: ProductAvailability;
+  minOfferPrice?: number;
+  customPrice?: number;
 };
 
 export type Order = {
@@ -83,4 +85,35 @@ export type Transaction = {
   transactionDate: string; // ISO 8601
   paymentMethod?: string;
   referenceId?: string;
+};
+
+export type OfferStatus = 'Accepted' | 'Rejected' | 'Pending';
+
+export type Offer = {
+  id: string;
+  productId: string;
+  productName: string;
+  productPrice: number;
+  currency: Currency;
+  customerName: string;
+  customerEmail: string;
+  userId: string;
+  offeredPrice: number;
+  status: OfferStatus;
+  createdAt: string; // ISO 8601
+};
+
+export type FeaturedDeal = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  badgeText: string;
+  badgeStyle?: string;
+  originalPrice?: number;
+  dealPrice: number;
+  currency: Currency;
+  image: string;
+  productId?: string;
+  link: string;
+  createdAt?: string;
 };

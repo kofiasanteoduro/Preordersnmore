@@ -1,4 +1,7 @@
 {
-  "name": "studio-4254097386",
-  "description": "App imported from Firebase Studio"
+  "name": "Angebote",
+  "description": "An elegant e-commerce platform for pre-orders, custom listings, negotiated offers, and order tracking.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

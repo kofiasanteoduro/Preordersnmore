@@ -27,7 +27,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 text-center md:text-left">
           {/* Social Media */}
           <div>
-            <h3 className="font-semibold mb-3">Follow Us</h3>
+            <h3 className="font-headline font-semibold text-sm tracking-wide uppercase mb-3 text-foreground">Follow Us</h3>
             <div className="flex justify-center md:justify-start gap-4">
               <Link href="#" className="text-muted-foreground hover:text-primary"><Facebook className="h-5 w-5" /></Link>
               <Link href="#" className="text-muted-foreground hover:text-primary"><Instagram className="h-5 w-5" /></Link>
@@ -36,7 +36,7 @@ export function Footer() {
           </div>
           {/* Contact Information */}
           <div>
-            <h3 className="font-semibold mb-3">Contact Us</h3>
+            <h3 className="font-headline font-semibold text-sm tracking-wide uppercase mb-3 text-foreground">Contact Us</h3>
             <div className="space-y-2 text-xs text-muted-foreground">
               <p className="flex items-center justify-center md:justify-start gap-2"><Mail className="h-4 w-4" /> <span>abenadedeventures@gmail.com</span></p>
               <p className="flex items-center justify-center md:justify-start gap-2">
@@ -47,7 +47,7 @@ export function Footer() {
           </div>
           {/* Payment Options */}
           <div>
-            <h3 className="font-semibold mb-3">We Accept</h3>
+            <h3 className="font-headline font-semibold text-sm tracking-wide uppercase mb-3 text-foreground">We Accept</h3>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2">
                 <Image src="/mtn-logo.png" alt="MTN Mobile Money" width="90" height="50" data-ai-hint="company logo" />
                 <Image src="/telecel-logo.png" alt="Telecel Cash" width="80" height="40" data-ai-hint="company logo" />
@@ -63,8 +63,16 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 pt-6">
           <div className="flex items-center space-x-2">
-            <LogoIcon className="h-5 w-5 text-primary" />
-            <span className="font-bold text-sm">Pre-orders N More</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="h-5 w-5 text-primary"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <circle cx="12" cy="12" r="3" className="fill-primary" />
+            </svg>
+            <span className="font-extrabold text-sm tracking-tight text-slate-900 dark:text-white">Ange<span className="text-primary">bote</span></span>
           </div>
           <div className="flex flex-col md:flex-row items-center gap-4 text-xs text-muted-foreground">
              <div className="flex gap-x-4 gap-y-2 flex-wrap justify-center">

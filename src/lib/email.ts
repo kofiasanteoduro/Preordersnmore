@@ -44,13 +44,13 @@ async function sendEmail(options: EmailOptions): Promise<void> {
  * @param shippingCost - The cost of shipping.
  */
 export async function sendShippingPaymentRequest(orderId: string, email: string, shippingCost: number): Promise<void> {
-  const subject = `Action Required: Complete Shipping Payment for Your Pre-orders N More Preorder #${orderId}`;
+  const subject = `Action Required: Complete Shipping Payment for Your Angebote Preorder #${orderId}`;
   const html = `
     <h1>Your Pre-order is Ready for Delivery!</h1>
     <p>Great news! Your item for order <strong>${orderId}</strong> has arrived and is ready to be shipped to you.</p>
     <p>The shipping cost is <strong>GHS ${shippingCost.toFixed(2)}</strong>.</p>
     <p>Please log in to your account and go to the "My Orders" page to complete the final payment. Once payment is received, we will dispatch your item.</p>
-    <p>Thank you for choosing Pre-orders N More!</p>
+    <p>Thank you for choosing Angebote!</p>
   `;
 
   await sendEmail({ to: email, subject, html });
@@ -63,14 +63,14 @@ export async function sendShippingPaymentRequest(orderId: string, email: string,
  * @param name - The customer's name.
  */
 export async function sendOrderConfirmation(orderId: string, email: string, name: string): Promise<void> {
-    const subject = `Your Pre-orders N More Confirmation (Order #${orderId})`;
+    const subject = `Your Angebote Confirmation (Order #${orderId})`;
     const html = `
       <h1>Thank You For Your Pre-Order, ${name}!</h1>
       <p>We've received your pre-order <strong>${orderId}</strong>. We're excited to get this new product to you!</p>
       <p>You'll receive another email notification when your item arrives and is ready for shipping, at which point shipping costs will be calculated and billed.</p>
       <p>You can track your order status here: <a href="/orders/${orderId}">Track Order</a></p>
       <p>Thanks for being an early adopter!</p>
-      <p>The Pre-orders N More Team</p>
+      <p>The Angebote Team</p>
     `;
 
     await sendEmail({to: email, subject, html});

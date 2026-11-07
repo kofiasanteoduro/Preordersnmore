@@ -128,8 +128,8 @@ export default function ProductsPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <header className="text-center mb-8 md:mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">All Products</h1>
-        <p className="mt-3 text-lg text-muted-foreground max-w-2xl mx-auto">
+        <h1 className="font-headline text-3xl md:text-5xl font-extrabold tracking-tight text-foreground">All Products</h1>
+        <p className="mt-3 text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
           Be the first to own the future. Browse our collection of products available for pre-order.
         </p>
       </header>
@@ -165,7 +165,7 @@ export default function ProductsPage() {
                 .filter(category => groupedProducts[category] && groupedProducts[category].length > 0)
                 .map((category) => (
                 <section key={category} id={categoryToSlug(category)} className="scroll-mt-20">
-                  <h2 className="text-3xl font-bold tracking-tight mb-8 border-b pb-4"><Link href={`/products#${categoryToSlug(category)}`}>{category}</Link></h2>
+                  <h2 className="font-headline text-2xl md:text-3xl font-bold tracking-tight mb-6 border-b pb-3"><Link href={`/products#${categoryToSlug(category)}`} className="hover:text-primary transition-colors">{category}</Link></h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8">
                     {groupedProducts[category].map((product) => (
                       <ProductCard key={product.id} product={product} />

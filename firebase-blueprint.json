@@ -40,6 +40,10 @@
           "type": "string",
           "description": "The date that this product will be available until.",
           "format": "date-time"
+        },
+        "minOfferPrice": {
+          "type": "number",
+          "description": "The minimum price acceptable for customer offers."
         }
       },
       "required": [
@@ -282,6 +286,106 @@
         "status",
         "transactionDate"
       ]
+    },
+    "Offer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Offer",
+      "type": "object",
+      "description": "Represents an offer made by a customer on a product.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the offer."
+        },
+        "productId": {
+          "type": "string",
+          "description": "Unique identifier for the associated product."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Name of the associated product."
+        },
+        "productPrice": {
+          "type": "number",
+          "description": "Original price of the product."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the product and offer."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Name of the customer."
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Email address of the customer."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Auth user ID of the customer who placed the offer."
+        },
+        "offeredPrice": {
+          "type": "number",
+          "description": "The price offered by the customer."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Accepted",
+            "Rejected",
+            "Pending"
+          ],
+          "description": "Status of the offer, accepted or rejected by the system checker."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 date string when the offer was created."
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "productName",
+        "productPrice",
+        "currency",
+        "customerName",
+        "customerEmail",
+        "userId",
+        "offeredPrice",
+        "status",
+        "createdAt"
+      ]
+    },
+    "FeaturedDeal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FeaturedDeal",
+      "type": "object",
+      "description": "Represents a featured deal shown on the home page and deal sections.",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "badgeStyle": { "type": "string" },
+        "originalPrice": { "type": "number" },
+        "dealPrice": { "type": "number" },
+        "currency": { "type": "string" },
+        "image": { "type": "string" },
+        "productId": { "type": "string" },
+        "link": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "title",
+        "badgeText",
+        "dealPrice",
+        "currency",
+        "image",
+        "link"
+      ]
     }
   },
   "auth": {
@@ -375,6 +479,38 @@
             {
               "name": "transactionId",
               "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/offers/{offerId}",
+        "definition": {
+          "entityName": "Offer",
+          "schema": {
+            "$ref": "#/backend/entities/Offer"
+          },
+          "description": "Stores customer price offers. Offers can be read/created/deleted by their respective users and fully managed by administrators.",
+          "params": [
+            {
+              "name": "offerId",
+              "description": "The unique identifier for the offer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/featuredDeals/{dealId}",
+        "definition": {
+          "entityName": "FeaturedDeal",
+          "schema": {
+            "$ref": "#/backend/entities/FeaturedDeal"
+          },
+          "description": "Stores featured deals. Publicly readable by all users, writable by admins.",
+          "params": [
+            {
+              "name": "dealId",
+              "description": "The unique identifier for the featured deal."
             }
           ]
         }

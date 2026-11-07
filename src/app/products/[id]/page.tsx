@@ -1,17 +1,17 @@
 'use client';
 
-import { notFound, useParams } from 'next/navigation';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { ProductClientPage } from '@/components/product-client-page';
-import { useEffect, useMemo } from 'react';
 import type { Product } from '@/lib/types';
-import { Loader2 } from 'lucide-react';
+import { Loader2, PackageSearch, ArrowLeft } from 'lucide-react';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
-
+import { Button } from '@/components/ui/button';
 
 export default function ProductDetailPage() {
   const params = useParams<{ id: string }>();
-  const id = params.id;
+  const id = params?.id;
   const firestore = useFirestore();
   
   const productRef = useMemoFirebase(() => {
@@ -21,22 +21,32 @@ export default function ProductDetailPage() {
 
   const { data: product, isLoading, error } = useDoc<Product>(productRef);
 
-  useEffect(() => {
-    // Only trigger notFound if loading is complete and we have an error or no product.
-    if (!isLoading && (error || !product)) {
-      notFound();
-    }
-  }, [isLoading, error, product]);
-
-
-  if (isLoading || !product) {
-     return (
-        <div className="container mx-auto flex h-full items-center justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
+  if (isLoading) {
+    return (
+      <div className="container mx-auto flex h-96 items-center justify-center py-12">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
     );
   }
 
-  // We pass the product data to a Client Component that handles user interactions
+  if (error || !product) {
+    return (
+      <div className="container mx-auto px-4 py-16 text-center space-y-4">
+        <PackageSearch className="mx-auto h-16 w-16 text-muted-foreground" />
+        <h1 className="text-2xl font-bold font-headline">Product Not Found</h1>
+        <p className="text-muted-foreground max-w-md mx-auto text-sm">
+          The product you are looking for does not exist or may have been removed.
+        </p>
+        <Button asChild variant="default" className="mt-4">
+          <Link href="/products">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Products
+          </Link>
+        </Button>
+      </div>
+    );
+  }
+
   return <ProductClientPage product={product} />;
 }
+

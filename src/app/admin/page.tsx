@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ListOrdered, MessageSquare, ArrowRight, Package, Landmark } from 'lucide-react';
+import { ListOrdered, MessageSquare, ArrowRight, Package, Landmark, Coins } from 'lucide-react';
 import { AdminAuthGuard } from '@/components/admin-auth-guard';
 
 export default function AdminPage() {
@@ -80,6 +80,26 @@ export default function AdminPage() {
               <CardHeader>
                   <div className="flex items-center gap-4">
                       <div className="bg-primary/10 p-3 rounded-full">
+                          <Coins className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                          <CardTitle>Customer Offers</CardTitle>
+                          <CardDescription>Review and manage customer price negotiation offers.</CardDescription>
+                      </div>
+                  </div>
+              </CardHeader>
+              <CardContent className="flex-grow flex items-center justify-center">
+                  <Button asChild>
+                      <Link href="/admin/offers">
+                          Manage Offers <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                  </Button>
+              </CardContent>
+          </Card>
+          <Card className="flex flex-col">
+              <CardHeader>
+                  <div className="flex items-center gap-4">
+                      <div className="bg-primary/10 p-3 rounded-full">
                           <MessageSquare className="h-6 w-6 text-primary" />
                       </div>
                       <div>
@@ -92,6 +112,26 @@ export default function AdminPage() {
                   <Button asChild>
                       <Link href="/admin/chat-history">
                           View Chat History <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                  </Button>
+              </CardContent>
+          </Card>
+          <Card className="flex flex-col border-primary/30 bg-primary/5">
+              <CardHeader>
+                  <div className="flex items-center gap-4">
+                      <div className="bg-primary p-3 rounded-full text-white">
+                          <Coins className="h-6 w-6" />
+                      </div>
+                      <div>
+                          <CardTitle className="text-primary">Featured Deals</CardTitle>
+                          <CardDescription>Create and update promo deal cards in Ghana Cedis (GH₵).</CardDescription>
+                      </div>
+                  </div>
+              </CardHeader>
+              <CardContent className="flex-grow flex items-center justify-center">
+                  <Button asChild className="bg-primary hover:bg-blue-700">
+                      <Link href="/admin/featured-deals">
+                          Manage Featured Deals <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                   </Button>
               </CardContent>

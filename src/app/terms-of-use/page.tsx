@@ -24,7 +24,7 @@ export default function TermsOfUsePage() {
         </CardHeader>
         <CardContent className="text-muted-foreground space-y-4 pt-6">
           <p>
-            Welcome to Pre-orders N More. By accessing or using our website, you agree to be bound by these terms of use ("Terms"). If you disagree with any part of the terms, then you may not access the Service.
+            Welcome to Angebote. By accessing or using our website, you agree to be bound by these terms of use ("Terms"). If you disagree with any part of the terms, then you may not access the Service.
           </p>
           
           <div className="space-y-2">
@@ -44,14 +44,14 @@ export default function TermsOfUsePage() {
           <div className="space-y-2">
             <h3 className="font-semibold text-foreground">3. Intellectual Property</h3>
             <p>
-              The Service and its original content, features and functionality are and will remain the exclusive property of Pre-orders N More and its licensors.
+              The Service and its original content, features and functionality are and will remain the exclusive property of Angebote and its licensors.
             </p>
           </div>
 
-           <div className="space-y-2">
+            <div className="space-y-2">
             <h3 className="font-semibold text-foreground">4. Links To Other Web Sites</h3>
             <p>
-              Our Service may contain links to third-party web sites or services that are not owned or controlled by Pre-orders N More. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third party web sites or services.
+              Our Service may contain links to third-party web sites or services that are not owned or controlled by Angebote. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third party web sites or services.
             </p>
           </div>
           

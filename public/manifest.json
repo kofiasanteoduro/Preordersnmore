@@ -1,7 +1,7 @@
 {
-  "name": "A-Dee Preorders",
-  "short_name": "A-Dee",
-  "description": "E-commerce for pre-orders",
+  "name": "Angebote",
+  "short_name": "Angebote",
+  "description": "Angebote - E-commerce platform for pre-orders and negotiated offers",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

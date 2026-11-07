@@ -45,6 +45,7 @@ const productSchema = z.object({
   subCategory: z.string().min(1, 'Subcategory is required'),
   tier: z.enum(productTiers),
   availability: z.enum(availabilityOptions),
+  minOfferPrice: z.coerce.number().min(0, 'Minimum offer price must be a positive number').optional().or(z.literal('')),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -72,6 +73,7 @@ export default function AddProductPage() {
       category: 'Gadgets',
       currency: 'GHS',
       bulkQuantityThreshold: 10,
+      minOfferPrice: '',
     },
   });
   
@@ -97,10 +99,13 @@ export default function AddProductPage() {
     const productCollection = collection(firestore, 'products');
     const newDocRef = doc(productCollection);
 
+    const minOfferPriceNum = (data.minOfferPrice !== '' && data.minOfferPrice !== undefined) ? Number(data.minOfferPrice) : undefined;
+
     const newProduct: Product = {
         id: newDocRef.id,
         ...data,
         images: data.images.split(',').map(url => url.trim()).filter(url => url),
+        minOfferPrice: minOfferPriceNum,
     };
 
     if (newProduct.images.length === 0) {
@@ -293,6 +298,25 @@ export default function AddProductPage() {
                           <Input type="number" step="1" {...field} />
                         </FormControl>
                         <FormDescription>Min quantity for bulk price.</FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid md:grid-cols-1 gap-8 bg-muted/20 p-6 rounded-lg border border-dashed">
+                  <FormField
+                    control={form.control}
+                    name="minOfferPrice"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-semibold text-base">Minimum Offer Price (Optional)</FormLabel>
+                        <FormControl>
+                          <Input type="number" step="0.01" placeholder="Leave empty to disable 'Make an Offer' for this product" {...field} />
+                        </FormControl>
+                        <FormDescription>
+                          Enables the "Offer Price" feature for customers on this product. Offers at or above this price will be instantly accepted by the auto-checker. Offers below this price will be instantly rejected.
+                        </FormDescription>
                         <FormMessage />
                       </FormItem>
                     )}

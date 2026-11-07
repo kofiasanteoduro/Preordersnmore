@@ -47,5 +47,5 @@ export function formatGHS(amount: number, currency: Currency = 'USD'): string {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
     }).format(ghsAmount);
-    return `GHS ${formattedNumber}`;
+    return `GH₵ ${formattedNumber}`;
 }

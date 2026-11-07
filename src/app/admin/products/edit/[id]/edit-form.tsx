@@ -45,6 +45,7 @@ const productSchema = z.object({
   subCategory: z.string().min(1, 'Subcategory is required'),
   tier: z.enum(productTiers),
   availability: z.enum(availabilityOptions),
+  minOfferPrice: z.coerce.number().min(0, 'Minimum offer price must be a positive number').optional().or(z.literal('')),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -64,6 +65,7 @@ export function EditProductForm({ product }: EditProductFormProps) {
     defaultValues: {
       ...product,
       images: (product.images || []).join(', '),
+      minOfferPrice: product.minOfferPrice !== undefined ? product.minOfferPrice : '',
     },
   });
   
@@ -79,6 +81,7 @@ export function EditProductForm({ product }: EditProductFormProps) {
     form.reset({
       ...product,
       images: (product.images || []).join(', '),
+      minOfferPrice: product.minOfferPrice !== undefined ? product.minOfferPrice : '',
     });
   }, [product, form]);
 
@@ -94,9 +97,12 @@ export function EditProductForm({ product }: EditProductFormProps) {
     setIsSubmitting(true);
 
     const productRef = doc(firestore, 'products', data.id);
+    const minOfferPriceNum = (data.minOfferPrice !== '' && data.minOfferPrice !== undefined) ? Number(data.minOfferPrice) : undefined;
+
     const productPayload: Product = {
         ...data,
         images: data.images.split(',').map(url => url.trim()).filter(url => url),
+        minOfferPrice: minOfferPriceNum,
     };
 
     setDoc(productRef, productPayload, { merge: true })
@@ -278,6 +284,25 @@ export function EditProductForm({ product }: EditProductFormProps) {
                         </FormItem>
                     )}
                     />
+                </div>
+
+                <div className="grid md:grid-cols-1 gap-8 bg-muted/20 p-6 rounded-lg border border-dashed">
+                  <FormField
+                    control={form.control}
+                    name="minOfferPrice"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-semibold text-base">Minimum Offer Price (Optional)</FormLabel>
+                        <FormControl>
+                          <Input type="number" step="0.01" placeholder="Leave empty to disable 'Make an Offer' for this product" {...field} />
+                        </FormControl>
+                        <FormDescription>
+                          Enables the "Offer Price" feature for customers on this product. Offers at or above this price will be instantly accepted by the auto-checker. Offers below this price will be instantly rejected.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 </div>
 
                 <FormField

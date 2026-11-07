@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
         </CardHeader>
         <CardContent className="text-muted-foreground space-y-4 pt-6">
           <p>
-            Your privacy is important to us. It is Pre-orders N More's policy to respect your privacy regarding any information we may collect from you across our website.
+            Your privacy is important to us. It is Angebote's policy to respect your privacy regarding any information we may collect from you across our website.
           </p>
           
           <div className="space-y-2">
