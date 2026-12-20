@@ -61,26 +61,28 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
       <CardContent className="p-4 flex-grow">
         <h3 className="font-headline text-base md:text-lg font-semibold leading-snug mb-1">
-          <Link href={`/products/${product.id}`} className="hover:text-primary transition-colors">
+          <Link href={`/products/${product.id}`} className="hover:text-primary transition-colors line-clamp-1">
             {product.name}
           </Link>
         </h3>
         <p className="text-xs md:text-sm text-muted-foreground line-clamp-2 leading-relaxed">{product.description}</p>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex flex-col items-stretch gap-3">
-        <div className="text-center bg-muted/30 py-2 rounded-md">
-          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-medium">Price</p>
+        <div className="text-center bg-muted/30 py-2 rounded-lg border border-border/40">
+          <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Price</p>
           <p className="text-base md:text-lg font-extrabold text-foreground font-headline mt-0.5">{formatGHS(product.price, product.currency)}</p>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <Button asChild size="sm" variant="outline" className="w-full text-xs font-semibold">
-            <Link href={`/products/${product.id}#make-an-offer`}>
-              <Tag className="w-3.5 h-3.5 mr-1 text-primary" />
-              Make Offer
+          <Button asChild size="sm" variant="outline" className="w-full h-9 px-2 text-xs font-semibold hover:border-primary hover:text-primary transition-colors">
+            <Link href={`/products/${product.id}#make-an-offer`} className="flex items-center justify-center gap-1.5 whitespace-nowrap">
+              <Tag className="w-3.5 h-3.5 shrink-0 text-primary" />
+              <span>Make Offer</span>
             </Link>
           </Button>
-          <Button asChild size="sm" className="w-full text-xs font-semibold">
-            <Link href={`/products/${product.id}`}>View Details</Link>
+          <Button asChild size="sm" className="w-full h-9 px-2 text-xs font-semibold bg-primary hover:bg-blue-700 text-white shadow-xs transition-colors">
+            <Link href={`/products/${product.id}`} className="flex items-center justify-center whitespace-nowrap">
+              <span>View Details</span>
+            </Link>
           </Button>
         </div>
       </CardFooter>

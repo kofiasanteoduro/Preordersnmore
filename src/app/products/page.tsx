@@ -166,7 +166,7 @@ export default function ProductsPage() {
                 .map((category) => (
                 <section key={category} id={categoryToSlug(category)} className="scroll-mt-20">
                   <h2 className="font-headline text-2xl md:text-3xl font-bold tracking-tight mb-6 border-b pb-3"><Link href={`/products#${categoryToSlug(category)}`} className="hover:text-primary transition-colors">{category}</Link></h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 md:gap-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
                     {groupedProducts[category].map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
