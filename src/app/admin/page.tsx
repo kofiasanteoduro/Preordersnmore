@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ListOrdered, MessageSquare, ArrowRight, Package, Landmark, Coins } from 'lucide-react';
+import { ListOrdered, MessageSquare, ArrowRight, Package, Landmark, Coins, FileText } from 'lucide-react';
 import { AdminAuthGuard } from '@/components/admin-auth-guard';
 
 export default function AdminPage() {
@@ -132,6 +132,26 @@ export default function AdminPage() {
                   <Button asChild className="bg-primary hover:bg-blue-700">
                       <Link href="/admin/featured-deals">
                           Manage Featured Deals <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                  </Button>
+              </CardContent>
+          </Card>
+          <Card className="flex flex-col">
+              <CardHeader>
+                  <div className="flex items-center gap-4">
+                      <div className="bg-primary/10 p-3 rounded-full">
+                          <FileText className="h-6 w-6 text-primary" />
+                      </div>
+                      <div>
+                          <CardTitle>Policies & Pages</CardTitle>
+                          <CardDescription>Edit Terms of Service, Privacy, Payments, and Refund policies.</CardDescription>
+                      </div>
+                  </div>
+              </CardHeader>
+              <CardContent className="flex-grow flex items-center justify-center">
+                  <Button asChild>
+                      <Link href="/admin/policies">
+                          Edit Policies <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                   </Button>
               </CardContent>

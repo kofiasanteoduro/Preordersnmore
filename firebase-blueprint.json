@@ -386,6 +386,38 @@
         "image",
         "link"
       ]
+    },
+    "SitePolicy": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SitePolicy",
+      "type": "object",
+      "description": "Represents an editable store policy or information page (Terms of Service, Privacy Policy, Mode of Payments, Refund and Returns Policy).",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "intro": { "type": "string" },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "heading": { "type": "string" },
+              "body": { "type": "string" }
+            },
+            "required": ["heading", "body"]
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "intro",
+        "sections",
+        "updatedAt"
+      ]
     }
   },
   "auth": {
@@ -511,6 +543,22 @@
             {
               "name": "dealId",
               "description": "The unique identifier for the featured deal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/sitePolicies/{policyId}",
+        "definition": {
+          "entityName": "SitePolicy",
+          "schema": {
+            "$ref": "#/backend/entities/SitePolicy"
+          },
+          "description": "Stores editable storefront policy pages. Publicly readable by all users, writable only by administrators.",
+          "params": [
+            {
+              "name": "policyId",
+              "description": "The slug identifier for the policy page (terms-of-use, privacy-policy, mode-of-payments, refund-policy)."
             }
           ]
         }

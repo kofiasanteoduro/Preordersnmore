@@ -117,3 +117,24 @@ export type FeaturedDeal = {
   link: string;
   createdAt?: string;
 };
+
+export type SitePolicySlug =
+  | 'terms-of-use'
+  | 'privacy-policy'
+  | 'mode-of-payments'
+  | 'refund-policy';
+
+export type PolicySection = {
+  heading: string;
+  body: string;
+};
+
+export type SitePolicy = {
+  id: SitePolicySlug;
+  title: string;
+  subtitle: string;
+  intro: string;
+  sections: PolicySection[];
+  updatedAt: string; // ISO 8601
+};
+

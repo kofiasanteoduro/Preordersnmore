@@ -84,6 +84,35 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Store policy pages (Terms of Service, Privacy Policy, Mode of Payments, Refund and Returns Policy).
+    // Publicly readable so all visitors can view policies; only administrators can create, update, or delete them.
+    function isValidPolicyId(policyId) {
+      return policyId in ['terms-of-use', 'privacy-policy', 'mode-of-payments', 'refund-policy'];
+    }
+
+    function isValidSitePolicy(data, policyId) {
+      return data.keys().hasAll(['id', 'title', 'subtitle', 'intro', 'sections', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'subtitle', 'intro', 'sections', 'updatedAt'])
+        && data.id == policyId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 150
+        && data.subtitle is string && data.subtitle.size() <= 300
+        && data.intro is string && data.intro.size() <= 5000
+        && data.sections is list && data.sections.size() <= 30
+        && (data.sections.size() == 0 || (
+          data.sections[0] is map
+          && data.sections[0].keys().hasOnly(['heading', 'body'])
+          && data.sections[0].heading is string && data.sections[0].heading.size() <= 200
+          && data.sections[0].body is string && data.sections[0].body.size() <= 10000
+        ))
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    match /sitePolicies/{policyId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidPolicyId(policyId) && isValidSitePolicy(request.resource.data, policyId);
+      allow delete: if isAdmin() && isValidPolicyId(policyId);
+    }
+
     // Generic user profile rule (if you add profiles later).
     match /users/{userId} {
       allow read, write: if isOwner(userId);

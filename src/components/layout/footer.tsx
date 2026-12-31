@@ -76,9 +76,10 @@ export function Footer() {
           </div>
           <div className="flex flex-col md:flex-row items-center gap-4 text-xs text-muted-foreground">
              <div className="flex gap-x-4 gap-y-2 flex-wrap justify-center">
+                <Link href="/terms-of-use" className="hover:text-primary transition-colors">Terms of Service</Link>
                 <Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-                <Link href="/terms-of-use" className="hover:text-primary transition-colors">Terms of Use</Link>
-                <Link href="/refund-policy" className="hover:text-primary transition-colors">Refund Policy</Link>
+                <Link href="/mode-of-payments" className="hover:text-primary transition-colors">Mode of Payments</Link>
+                <Link href="/refund-policy" className="hover:text-primary transition-colors">Refund and Returns Policy</Link>
              </div>
           </div>
           <p className="text-xs text-muted-foreground text-center md:text-right">
